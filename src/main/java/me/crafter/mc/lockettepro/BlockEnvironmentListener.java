@@ -148,7 +148,7 @@ public class BlockEnvironmentListener implements Listener {
     public void onBlockDispense(BlockDispenseEvent event) {
         if (Config.isProtectionExempted("redstone")) return;
         AuthorizedDispense pass = authorizedDispenses.remove(blockKey(event.getBlock()));
-        if (pass != null && pass.expiresAtMillis() >= System.currentTimeMillis()) return;
+        if (pass != null) return;
         if (isRedstoneDispenseLocked(event.getBlock())) {
             event.setCancelled(true);
         }
